@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ink Detectives: Handwriting Recognition System</title>
+    <!-- Modern font from Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Link to external CSS file (Cache Busted) -->
+    <link rel="stylesheet" href="style.css?v=1004">
+</head>
+
+<body>
+    <!-- Background animations -->
+    <div class="background-animation">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <!-- Main header for the UI -->
+        <header>
+            <div class="logo-container">
+                <div class="sparkle-icon">✨</div>
+                <h1>INK DETECTIVES</h1>
+            </div>
+            <p class="subtitle">AI-BASED HANDWRITING RECOGNITION SYSTEM USING TrOCR</p>
+        </header>
+
+        <!-- Tab switches to toggle view -->
+        <div class="tabs-container">
+            <button class="tab-btn active" id="tab-workspace-btn">Workspace</button>
+            <button class="tab-btn" id="tab-history-btn">History</button>
+        </div>
+
+        <!-- Glassmorphism main panel -->
+        <main class="glass-panel main-content">
+            
+            <!-- VIEW 1: WORKSPACE (Upload & Results) -->
+            <div id="workspace-view">
+                
+                <!-- Upload Section: Allows users to upload an image -->
+                <div class="upload-section" id="upload-section">
+                    <input type="file" id="file-input" accept=".jpg, .jpeg, .png" hidden>
+                    <div class="upload-area" id="upload-area">
+                        <div class="upload-icon">
+                            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                                <polyline points="17 8 12 3 7 8" />
+                                <line x1="12" y1="3" x2="12" y2="15" />
+                            </svg>
+                        </div>
+                        <h3>Drag & Drop your image here</h3>
+                        <p>or click to browse from your computer (JPG/PNG)</p>
+                    </div>
+                </div>
+
+                <!-- Preview & Result Section: Hidden initially, shown after file selection -->
+                <div class="result-section hidden" id="result-section">
+                    <div class="preview-container">
+                        <img id="image-preview" alt="Uploaded Image Preview">
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="btn btn-primary" id="process-btn">
+                            <span class="btn-text">Extract Text</span>
+                            <div class="spinner hidden"></div>
+                        </button>
+                        <button class="btn btn-secondary" id="clear-btn">Clear</button>
+                    </div>
+
+                    <div class="output-container">
+                        <div class="output-header">
+                            <h4>Extracted Text</h4>
+                            <button class="btn-icon" id="copy-btn" title="Copy to clipboard">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="output-box" id="output-box">
+                            <p class="placeholder-text">The extracted text will appear here...</p>
+                        </div>
+                    </div>
+
+                    <!-- Confidence Score UI -->
+                    <div class="confidence-container hidden" id="confidence-container">
+                        <div class="confidence-header">
+                            <h4>Confidence Score</h4>
+                            <div class="tooltip-icon" title="Model's certainty in its prediction. Higher is better.">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="10"></circle>
+                                    <line x1="12" y1="16" x2="12" y2="12"></line>
+                                    <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="confidence-content">
+                            <div class="confidence-info">
+                                <span id="confidence-text">Confidence: 0%</span>
+                                <span id="confidence-badge" class="badge">--</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="confidence-fill"></div>
+                            </div>
+
+                            <!-- Detailed Breakdown -->
+                            <div class="detailed-breakdown hidden" id="detailed-breakdown">
+                                <h5>Detailed Translation Analysis</h5>
+                                <div class="token-grid" id="token-grid"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="error-message hidden" id="error-message"></div>
+                </div>
+            </div>
+
+            <!-- VIEW 2: HISTORY LIST -->
+            <div id="history-view" class="hidden">
+                <div class="history-section">
+                    <div class="history-header">
+                        <h3>Scan Logs</h3>
+                        <button class="btn-clear-all" id="clear-history-btn">Clear All Logs</button>
+                    </div>
+
+                    <div class="history-empty" id="history-empty">
+                        <p>No scans logged in this session yet.</p>
+                    </div>
+
+                    <div class="history-list" id="history-list"></div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>Fine-Tuned TrOCR Model</p>
+        </footer>
+    </div>
+
+    <!-- Link to JavaScript (Cache Busted) -->
+    <script src="script.js?v=1004"></script>
+</body>
+
+</html>
